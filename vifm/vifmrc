@@ -108,7 +108,7 @@ nnoremap <c-t>n  :tabnew<cr>
 nnoremap <c-t>o  :tabonly<cr>
 
 nmap <c-t><c-c>  <c-t>c
-nmap <c-t><c-h>  <c-t>h
+nmap <c-t><bs>  <c-t>h
 nmap <c-t><c-j>  <c-t>j
 nmap <c-t><c-k>  <c-t>k
 nmap <c-t><c-l>  <c-t>l
