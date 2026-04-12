@@ -18,7 +18,7 @@ table inet firewall {
 		ip daddr { 224.0.0.0/4, 255.255.255.255 } counter drop comment "drop multicast from WAN"
 		ip protocol icmp counter drop comment "drop ICMP from WAN"
 		ip6 saddr fe80::/10 counter accept
-		ip6 daddr FF00::/8 counter drop comment "drop multicast from WAN"
+		ip6 daddr ff00::/8 counter drop comment "drop multicast from WAN"
 		ip6 nexthdr icmpv6 counter drop comment "drop ICMPv6 from WAN"
 		meta l4proto { tcp, udp } th dport 16002 counter drop comment "drop Resilio Sync packets from WAN"
 		meta l4proto { tcp, udp } th dport $exposing_ports counter accept
