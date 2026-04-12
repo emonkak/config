@@ -10,7 +10,6 @@ local scrollButton = 3
 
 hooksOtherMouseDown = hs.eventtap.new({ hs.eventtap.event.types.otherMouseDown }, function(e)
   local button = e:getProperty(hs.eventtap.event.properties.mouseEventButtonNumber)
-  print('hooksOtherMouseDown', button)
   local mapping = BUTTON_MAPPINGS[button]
   if mapping then
     local location = e:location()
