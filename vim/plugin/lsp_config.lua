@@ -87,6 +87,7 @@ if lsp.config then
     workspace_required = true,
     settings = {
       vtsls = {
+        autoUseWorkspaceTsdk = true,
         javascript = {
           format = {
             indentSize = 2,
