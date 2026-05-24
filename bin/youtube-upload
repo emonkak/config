@@ -1,0 +1,200 @@
+#!/usr/bin/env python
+
+import argparse
+import os
+import random
+import sys
+import time
+
+from google.auth.transport.requests import Request
+from google.oauth2.credentials import Credentials
+from google_auth_oauthlib.flow import InstalledAppFlow
+from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
+from googleapiclient.http import MediaFileUpload
+
+CHUNK_SIZE = 10 * 1024 * 1024 # 10MB
+
+MAX_RETRIES = 10
+
+RETRIABLE_STATUS_CODES = [500, 502, 503, 504]
+
+SCOPES = ["https://www.googleapis.com/auth/youtube.force-ssl"]
+
+VALID_PRIVACY_STATUSES = ("public", "private", "unlisted")
+
+XDG_STATE_HOME = os.environ.get("XDG_STATE_HOME") or os.path.join(
+    os.path.expanduser("~"), ".local", "state"
+)
+
+YOUTUBE_UPLOAD_SCOPE = "https://www.googleapis.com/auth/youtube.upload"
+YOUTUBE_API_SERVICE_NAME = "youtube"
+YOUTUBE_API_VERSION = "v3"
+
+
+def authenticate(client_tokens, client_secrets):
+    credentials = None
+
+    if os.path.exists(client_tokens):
+        credentials = Credentials.from_authorized_user_file(client_tokens, SCOPES)
+
+    if not credentials or not credentials.valid:
+        if credentials and credentials.expired and credentials.refresh_token:
+            credentials.refresh(Request())
+        else:
+            flow = InstalledAppFlow.from_client_secrets_file(client_secrets, SCOPES)
+            credentials = flow.run_local_server(port=0)
+
+        with open(client_tokens, "w") as f:
+            f.write(credentials.to_json())
+
+    return build(YOUTUBE_API_SERVICE_NAME, YOUTUBE_API_VERSION, credentials=credentials)
+
+
+def lanuch(args):
+    youtube = authenticate(args.client_tokens, args.client_secrets)
+    body = {
+        "snippet": {
+            "title": args.title or os.path.splitext(os.path.basename(args.video))[0],
+            "description": args.description,
+            "tags": args.keywords.split(","),
+            "categoryId": args.category,
+            "defaultLanguage": args.language,
+        },
+        "status": {
+            "privacyStatus": args.privacy_status,
+        },
+    }
+
+    response = upload_video(youtube, body, args.video)
+
+    if args.subtitle:
+        print(f"Uploading subtitle '{args.subtitle}'...")
+        body = {
+            "snippet": {
+                "videoId": response["id"],
+                "language": args.language,
+                "name": "",
+            },
+        }
+        upload_caption(youtube, body, args.subtitle)
+        print("Subtitle uploaded successfully.")
+
+
+def parse_args():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("video", help="Video file to upload")
+    parser.add_argument(
+        "--category",
+        "-c",
+        default="22",
+        help="Numeric video category. "
+        + "See https://developers.google.com/youtube/v3/docs/videoCategories/list",
+    )
+    parser.add_argument(
+        "--client-secrets",
+        default=os.path.join(
+            XDG_STATE_HOME, 'youtube', "client_secrets.json"
+        ),
+    )
+    parser.add_argument(
+        "--client-tokens",
+        default=os.path.join(
+            XDG_STATE_HOME, 'youtube', "client_tokens.json"
+        ),
+    )
+    parser.add_argument("--description", "-d", help="Video description", default="")
+    parser.add_argument(
+        "--keywords", "-k", help="Video keywords, comma separated", default=""
+    )
+    parser.add_argument("--language", "-l", default="zh")
+    parser.add_argument(
+        "--privacy-status",
+        "-p",
+        choices=VALID_PRIVACY_STATUSES,
+        default="private",
+        help="Video privacy status.",
+    )
+    parser.add_argument("--subtitle", "-s")
+    parser.add_argument("--title", "-t", help="Video title")
+
+    args = parser.parse_args()
+
+    if not os.path.exists(args.video):
+        raise Exception("Please specify a valid file using the file parameter.")
+
+    if args.subtitle and not os.path.exists(args.subtitle):
+        raise Exception(f"Subtitle file not found: {args.subtitle}")
+
+    if not args.subtitle:
+        subtitle = os.path.join(
+            os.path.dirname(args.video),
+            os.path.splitext(os.path.basename(args.video))[0] + ".srt",
+        )
+        if os.path.exists(subtitle):
+            args.subtitle = subtitle
+
+    return args
+
+
+def upload_caption(youtube, body, subtitle_path):
+    request = youtube.captions().insert(
+        part="snippet",
+        body=body,
+        media_body=MediaFileUpload(subtitle_path, mimetype="application/octet-stream"),
+    )
+    request.execute()
+
+
+def upload_video(youtube, body, video_path):
+    request = youtube.videos().insert(
+        part=",".join(body.keys()),
+        body=body,
+        media_body=MediaFileUpload(video_path, chunksize=CHUNK_SIZE, resumable=True),
+    )
+    response = None
+    retry = 0
+
+    while True:
+        try:
+            status, response = request.next_chunk()
+            percent = int(status.progress() * 100) if status else 100
+            sys.stdout.write(f"\rUploading video: {percent:>3}% completed.")
+            sys.stdout.flush()
+            if response:
+                if not "id" in response:
+                    raise Exception(
+                        f"The upload failed with an unexpected response: {response}"
+                    )
+                print(f"Video id {response['id']} was successfully uploaded.")
+                break
+        except HttpError as e:
+            if e.resp.status in RETRIABLE_STATUS_CODES:
+                print(f"A retriable HTTP error {e.resp.status} occurred:\n{e.reason}")
+                retry += 1
+                if retry > MAX_RETRIES:
+                    raise Exception("No longer attempting to retry.") from e
+                max_sleep = 2**retry
+                sleep_seconds = random.random() * max_sleep
+                print(f"Sleeping {sleep_seconds} seconds and then retrying...")
+                time.sleep(sleep_seconds)
+            else:
+                raise
+
+    return response
+
+
+def main():
+    args = parse_args()
+    try:
+        lanuch(args)
+    except HttpError as e:
+        print(f"An HTTP error {e.resp.status} occurred:\n{e.reason}", file=sys.stderr)
+        sys.exit(1)
+    except Exception as e:
+        print(f"An error occurred:\n{e}", file=sys.stderr)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
