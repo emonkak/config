@@ -36,7 +36,7 @@ myModMask = mod4Mask
 
 myWorkspaces = map show [(1 :: Int) .. 9]
 
-myStatusbarHeight = 20
+myStatusbarHeight = 24
 
 myFont = "xft:Sono:size=9"
 
