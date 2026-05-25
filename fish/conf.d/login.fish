@@ -46,7 +46,7 @@ end
 
 if test -d ~/.local/share/pnpm 
   set --global --export PNPM_HOME ~/.local/share/pnpm
-  fish_add_path "$PNPM_HOME"
+  fish_add_path "$PNPM_HOME/bin"
 end
 
 if test -r ~/.nvm/alias/default
