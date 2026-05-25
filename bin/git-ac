@@ -7,7 +7,6 @@ then
   set -o xtrace
 fi
 
-MODEL='gemini-2.5-flash'
 PROMPT='Review the following git diff and generate a concise commit message in Conventional Commits format. Output only the commit message text itself. No explanations, no tool calls, no file operations.'
 
 if git diff --staged --quiet
@@ -16,6 +15,6 @@ then
   exit 1
 fi
 
-message=$(git diff --staged | gemini --model "${MODEL}" --prompt "${PROMPT}")
+message=$(git diff --staged | agy --prompt "${PROMPT}")
 
 exec git commit --edit --verbose --message "${message}"
