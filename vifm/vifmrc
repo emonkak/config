@@ -45,6 +45,7 @@ mark 1  /mnt/tank1/
 mark 2  /mnt/tank2/
 mark 3  /mnt/tank3/
 mark D  ~/Desktop/
+mark F  ~/.local/share/fonts/
 mark M  /mnt/
 mark N  ~/Downloads/
 mark O  ~/Documents/
