@@ -1590,6 +1590,10 @@ endfunction
 
 let g:vim_json_conceal = 0
 
+" Markdown  {{{2
+
+let g:markdown_folding = 1
+
 " PHP  {{{2
 
 let g:PHP_vintage_case_default_indent = 1
