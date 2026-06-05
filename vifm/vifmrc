@@ -287,6 +287,14 @@ filetype {*.jpeg,*.jpg},<image/jpeg>
          \ {Rotate 180 degree} jpegtran -rotate 180 -outfile %c %c,
          \ {Rotate 270 degree} jpegtran -rotate 270 -outfile %c %c,
 
+" Fonts
+fileviewer {*.bdf,*.dfont,*.dfonts,*.eot,*.fnt,*.fon,*.otb,*.otc,*.otf,.pfb,
+           \*.ttc,*.ttf,*.woff,*.woff2}
+           \ fc-scan %f
+filextype {*.bdf,*.dfont,*.dfonts,*.eot,*.fnt,*.fon,*.otb,*.otc,*.otf,.pfb,
+           \*.ttc,*.ttf,*.woff,*.woff2}
+           \ {Preview with gnome-font-viewer} gnome-font-viewer %f
+
 " Torrent
 fileviewer {*.torrent},<application/x-bittorrent>
          \ transmission-show %c
