@@ -12,8 +12,9 @@ done
 
 export INFINALITY_FT='ultimate5'
 
+export GTK_THEME='Adwaita-dark'
 export QT_QPA_PLATFORMTHEME='qt5ct'
-export QT_STYLE_OVERRIDE='adwaita-dark'
+export QT_STYLE_OVERRIDE='Adwaita-dark'
 
 dbus_socket="${XDG_RUNTIME_DIR}/bus"
 xresources="${HOME}/.Xresources"
