@@ -239,7 +239,7 @@ fileviewer {*.pdf},<application/pdf>  pdftotext -nopgbrk %c -
 " Audio
 filetype {*.aac,*.ac3,*.ape,*.flac,*.m4a,*.mp3,*.mpga,*.og[agx],*.opus,*.spx,
          \*.wav,*.wma},<audio/*>
-       \ {Play using mpv} mpv --no-video %f %s,
+       \ {Play using mpv} mpv --no-video %f %s
 fileviewer {*.wav,*.mp3,*.flac,*.m4a,*.wma,*.ape,*.ac3,*.og[agx],*.spx,*.opus,
            \*.aac,*.mpga},
           \<audio/*>
@@ -274,13 +274,13 @@ fileviewer {*.[1-8]},<text/troff>  man ./%c | col -b
 
 " Images
 filextype {*.svg,*.svgz},<image/svg+xml>
-        \ {Edit in Inkscape} inkscape %f,
+        \ {Edit in Inkscape} inkscape %f
 filextype {.kra}
         \ {Edit in Krita} krita %f,
 filextype {*.bmp,*.gif,*.heic,*.jpeg,*.jpg,*.png,*.webp,*.xpm},<image/*>
-        \ {View in feh} feh --scale-down --start-at %f,
+        \ {View in feh} feh --scale-down --start-at %f
 filextype {*.bmp,*.gif,*.heic,*.jpeg,*.jpg,*.png,*.webp,*.xcf,*.xpm},<image/*>
-        \ {Edit in GIMP} gimp %f,
+        \ {Edit in GIMP} gimp %f
 fileviewer {*.bmp,*.gif,*.heic,*.jpeg,*.jpg,*.png,*.webp,*.xpm},<image/*>
          \ identify %f
 filetype {*.jpeg,*.jpg},<image/jpeg>
@@ -291,7 +291,7 @@ filetype {*.jpeg,*.jpg},<image/jpeg>
 
 " Torrent
 fileviewer {*.torrent},<application/x-bittorrent>
-         \ transmission-show %c,
+         \ transmission-show %c
 
 " Zip archives
 filetype {*.zip,*.jar,*.war,*.ear,*.oxt,*.apkg},
@@ -340,7 +340,7 @@ filextype {*.odt,*.doc,*.docx,*.xls,*.xlsx,*.odp,*.pptx,*.ppt},
          \<application/vnd.openxmlformats-officedocument.*,
           \application/msword,
           \application/vnd.ms-excel>
-        \ {Open in libreoffice} libreoffice %f &,
+        \ {Open in libreoffice} libreoffice %f &
 fileviewer {*.docx}
          \ docx2txt %c -
 fileviewer {*.xlsx}
