@@ -141,6 +141,7 @@ myManageHook =
         className =? "Xmessage" -?> doCenterFloat,
         className =? "feh" -?> doCenterFloat,
         className =? "fontforge" -?> doShiftEmptyAndGo <+> doFloat,
+        className =? "gnome-font-viewer" -?> doCenterFloat,
         className =? "libreoffice-startcenter" -?> doShiftEmptyAndGo,
         className =? "pavucontrol" -?> doCenterFloat,
         className =? "mpv" -?> doCenterFloat
