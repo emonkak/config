@@ -275,8 +275,6 @@ fileviewer {*.[1-8]},<text/troff>  man ./%c | col -b
 " Images
 filextype {*.svg,*.svgz},<image/svg+xml>
         \ {Edit in Inkscape} inkscape %f
-filextype {.kra}
-        \ {Edit in Krita} krita %f,
 filextype {*.bmp,*.gif,*.heic,*.jpeg,*.jpg,*.png,*.webp,*.xpm},<image/*>
         \ {View in feh} feh --scale-down --start-at %f
 filextype {*.bmp,*.gif,*.heic,*.jpeg,*.jpg,*.png,*.webp,*.xcf,*.xpm},<image/*>
