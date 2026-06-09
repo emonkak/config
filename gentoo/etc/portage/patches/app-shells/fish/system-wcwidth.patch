@@ -1,12 +1,46 @@
 diff --git a/crates/fallback/src/lib.rs b/crates/fallback/src/lib.rs
-index 3e2075df2..c6bff0814 100644
+index 9707dc64c..3ac798e20 100644
 --- a/crates/fallback/src/lib.rs
 +++ b/crates/fallback/src/lib.rs
-@@ -48,7 +48,7 @@ pub fn fish_wcwidth(c: char) -> isize {
-     // in the console session, but knows nothing about the capabilities of other terminal emulators
-     // or ttys. Use it from the start only if we are logged in to the physical console.
-     #[cfg(not(cygwin))]
--    if fish_common::is_console_session() {
-+    if true {
-         return wcwidth(c);
-     }
+@@ -29,7 +29,27 @@
+ 
+ static WC_LOOKUP_TABLE: LazyLock<WcLookupTable> = LazyLock::new(WcLookupTable::new);
+ 
++/// A safe wrapper around the system `wcwidth()` function
++#[cfg(not(cygwin))]
++pub fn wcwidth(c: char) -> Option<usize> {
++    unsafe extern "C" {
++        pub unsafe fn wcwidth(c: libc::wchar_t) -> libc::c_int;
++    }
++
++    const {
++        assert!(size_of::<libc::wchar_t>() >= size_of::<char>());
++    }
++
++    let width = unsafe { wcwidth(c as libc::wchar_t) };
++    usize::try_from(width).ok()
++}
++
+ pub fn fish_wcwidth(c: char) -> Option<usize> {
++    #[cfg(not(cygwin))]
++    if let Some(width) = wcwidth(c) {
++        return Some(width);
++    }
++
+     // Check for VS16 which selects emoji presentation. This "promotes" a character like U+2764
+     // (width 1) to an emoji (probably width 2). So treat it as width 1 so the sums work. See #2652.
+     // VS15 selects text presentation.
+diff --git a/src/locale.rs b/src/locale.rs
+index b718bac40..41613a433 100644
+--- a/src/locale.rs
++++ b/src/locale.rs
+@@ -35,6 +35,9 @@ pub unsafe fn set_libc_locales(log_ok: bool) -> bool {
+         }
+         ok &= locale_string.is_some();
+     };
++    // For wcwidth(3p)
++    set("LC_CTYPE", libc::LC_CTYPE, from_environment);
++    set("LC_CTYPE", libc::LC_CTYPE, c"C.UTF-8");
+     // For strerror(3p) and strsignal(3p)
+     set("LC_MESSAGES", libc::LC_MESSAGES, from_environment);
+     // For builtin printf

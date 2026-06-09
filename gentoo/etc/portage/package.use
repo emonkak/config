@@ -1,4 +1,5 @@
 app-arch/unzip natspec  # natspec: ShiftJIS Support
+app-containers/docker-credential-helpers keyring
 app-editors/gvim LUA_SINGLE_TARGET: -* luajit
 app-editors/gvim gtk lua luajit
 app-editors/vim LUA_SINGLE_TARGET: -* luajit
@@ -104,3 +105,6 @@ net-misc/spice-gtk vala
 # required by media-gfx/gimp
 media-libs/babl introspection lcms
 media-libs/gegl introspection lcms
+
+# required by net-fs/samba
+net-libs/ngtcp2 gnutls
