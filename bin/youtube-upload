@@ -166,7 +166,7 @@ def upload_video(youtube, body, video_path):
                     raise Exception(
                         f"The upload failed with an unexpected response: {response}"
                     )
-                print(f"Video id {response['id']} was successfully uploaded.")
+                print(f"\nVideo id {response['id']} was successfully uploaded.")
                 break
         except HttpError as e:
             if e.resp.status in RETRIABLE_STATUS_CODES:
