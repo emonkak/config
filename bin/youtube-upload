@@ -60,6 +60,7 @@ def lanuch(args):
             "tags": args.keywords.split(","),
             "categoryId": args.category,
             "defaultLanguage": args.language,
+            "defaultAudioLanguage": args.language,
         },
         "status": {
             "privacyStatus": args.privacy_status,
