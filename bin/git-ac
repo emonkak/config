@@ -7,7 +7,7 @@ then
   set -o xtrace
 fi
 
-PROMPT='Review the following git diff and generate a concise commit message in Conventional Commits format. Output only the commit message text itself. No explanations, no tool calls, no file operations.'
+PROMPT='Review the following git diff and generate a concise commit message in Conventional Commits format. Output only the plain commit message text itself. No markdown syntax, no explanations, no tool calls, no file operations.'
 
 if git diff --staged --quiet
 then
