@@ -21,6 +21,11 @@ if type --query fzf
   set --global --export FZF_DEFAULT_OPTS '--color=base16 --reverse'
 end
 
+if type --query opencode
+  set --global --export OPENCODE_EXPERIMENTAL_DISABLE_COPY_ON_SELECT 1
+  set --global --export OPENTUI_FORCE_WCWIDTH 1
+end
+
 if test -S "$XDG_RUNTIME_DIR/mpd/socket"
   set --global --export MPD_HOST "$XDG_RUNTIME_DIR/mpd/socket"
 end
