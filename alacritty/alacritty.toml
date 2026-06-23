@@ -56,6 +56,11 @@ action = "ReceiveChar"
 key = "B"
 mods = "Control|Shift"
 
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001b\r"
+
 [window.padding]
 x = 4
 y = 4
