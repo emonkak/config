@@ -277,7 +277,7 @@ api.nvim_create_user_command('LspClean', function(args)
 
     for i, client in ipairs(clients) do
       if #client.attached_buffers == 0 then
-        client.stop()
+        client:stop()
         stop_count = stop_count + 1
       end
     end
@@ -298,7 +298,7 @@ api.nvim_create_user_command('LspInfo', function(info)
     if type(client.root_dir) == 'string' then
       print('  Root Directory: ' .. client.root_dir)
     end
-    print('  Attached Buffers: ' .. table.concat(lsp.get_buffers_by_client_id(client.id), ', '))
+    print('  Attached Buffers: ' .. table.concat(vim.tbl_keys(client.attached_buffers), ', '))
   end
 
   print(#active_clients .. ' LSP client(s) are running')
@@ -311,15 +311,15 @@ api.nvim_create_user_command(
   function(args)
     local name = args.fargs[1]
     for _, client in ipairs(lsp.get_clients({ name = name })) do
-      local attached_bufnrs = lsp.get_buffers_by_client_id(client.id)
-      client.stop()
+      local attached_buffers = client.attached_buffers
+      client:stop()
       vim.wait(10000, function()
-        return client.is_stopped()
+        return client:is_stopped()
       end)
-      local client_id = lsp.start_client(client.config)
+      local client_id = lsp.start(client.config)
       if client_id then
-        for _, bufnr in ipairs(attached_bufnrs) do
-          lsp.buf_attach_client(bufnr, client_id)
+        for bufnr, _ in pairs(attached_buffers) do
+          lsp.buf_attach_client(buffer, client_id)
         end
       end
     end
@@ -336,7 +336,7 @@ api.nvim_create_user_command(
   function(args)
     local name = args.fargs[1]
     for _, client in ipairs(lsp.get_clients({ name = name })) do
-      client.stop()
+      client:stop()
     end
   end,
   {
