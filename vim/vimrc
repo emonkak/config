@@ -656,6 +656,22 @@ function! s:complete_server_name(arglead, cmdline, cursorpos) abort
   return server_names
 endfunction
 
+" Reload buffer  {{{2
+
+command! -complete=buffer -nargs=? Reload
+\ call s:cmd_Reload('bwipeout<bang>', <q-args>)
+
+function! s:cmd_Reload(cmd, bufname) abort
+  let bufname = a:bufname != '' ? a:bufname : bufname('%')
+  let bufnr = bufnr(bufname)
+  let path = fnamemodify(bufname, ':p')
+  enew
+  execute bufnr a:cmd
+  if filereadable(path)
+    edit `=path`
+  endif
+endfunction
+
 " Rename  {{{2
 
 command! -bar -complete=file -nargs=1 Rename  call s:cmd_Rename(<q-args>)
