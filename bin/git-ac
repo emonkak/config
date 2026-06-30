@@ -7,7 +7,7 @@ then
   set -o xtrace
 fi
 
-PROMPT='Review the following git diff and generate a concise commit message in Conventional Commits format. Output only the plain commit message text itself. No markdown syntax, no explanations, no tool calls, no file operations.'
+PROMPT='Review the following git diff and generate a concise commit message in Conventional Commits format. Output only the plain commit message text itself. No markdown syntax, no explanations, no tool calls, no file operations. Follow these formatting rules for identifiers: Format function names as f(), keep PascalCase or uppercase identifiers (like ClassNames) as they are, and enclose lowercase identifiers (like variable names) in backticks.'
 
 if git diff --staged --quiet
 then
