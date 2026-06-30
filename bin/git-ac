@@ -15,6 +15,6 @@ then
   exit 1
 fi
 
-message=$(git diff --staged | OPENCODE_EXPERIMENTAL_PLAN_MODE=true opencode run "${PROMPT}")
+message=$(git diff --staged | OPENCODE_EXPERIMENTAL_PLAN_MODE=1 opencode run "${PROMPT}")
 
 exec git commit --edit --verbose --message "${message}"
