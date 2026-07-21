@@ -68,8 +68,8 @@ if lsp.config then
     },
   }
 
-  lsp.config.vtsls = {
-    cmd = { 'vtsls', '--stdio' },
+  lsp.config.tsc = {
+    cmd = { 'tsc', '--lsp', '--stdio' },
     filetypes = {
       'javascript',
       'javascriptreact',
@@ -85,21 +85,6 @@ if lsp.config then
       end
     end,
     workspace_required = true,
-    settings = {
-      vtsls = {
-        autoUseWorkspaceTsdk = true,
-        javascript = {
-          format = {
-            indentSize = 2,
-          },
-        },
-        typescript = {
-          format = {
-            indentSize = 2,
-          },
-        },
-      },
-    },
     on_attach = function(client, bufnr)
       vim.bo[bufnr].formatexpr = nil
       client.server_capabilities.documentFormattingProvider = false
@@ -110,7 +95,7 @@ if lsp.config then
     'haskell-language-server',
     'phpactor',
     'rust-analyzer',
-    'vtsls',
+    'tsc',
   })
 end
 
