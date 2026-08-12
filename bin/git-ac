@@ -13,12 +13,16 @@ then
   exit 1
 fi
 
+examples=$(git log --no-merges -n 10 --pretty=format:'%s')
+
 PROMPT="Review the following git diff and generate a concise commit message in Conventional Commits format.
+Refer to the following recent commit messages as style examples and match their tone, scope and level of detail:
+${examples}
 Context:
 - ${1:-No context. Infer the intent and context purely from the changed code.}
 Rules:
-- Output only the plain commit message text itself.
-- No markdown syntax, no explanations, no tool calls, no file operations.
+- Output only the plain commit message text itself
+- No markdown syntax, no explanations, no tool calls, no file operations
 - Formatting rules for identifiers:
   - Format function names as f()
   - Keep PascalCase or uppercase identifiers (like ClassNames) as they are
