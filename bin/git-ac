@@ -25,7 +25,7 @@ Rules:
 - No markdown syntax, no explanations, no tool calls, no file operations
 - Formatting rules for identifiers:
   - Format function names as f()
-  - Keep PascalCase or uppercase identifiers (like ClassNames) as they are
+  - Keep PascalCase or UPPERCASE identifiers as they are
   - Enclose lowercase identifiers (like variable names) in backticks"
 
 message=$(git diff --staged --unified=10 | OPENCODE_EXPERIMENTAL_PLAN_MODE=1 opencode run "${PROMPT}")
