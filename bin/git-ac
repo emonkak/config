@@ -28,6 +28,6 @@ Rules:
   - Keep PascalCase or uppercase identifiers (like ClassNames) as they are
   - Enclose lowercase identifiers (like variable names) in backticks"
 
-message=$(git diff --staged | OPENCODE_EXPERIMENTAL_PLAN_MODE=1 opencode run "${PROMPT}")
+message=$(git diff --staged --unified=10 | OPENCODE_EXPERIMENTAL_PLAN_MODE=1 opencode run "${PROMPT}")
 
 exec git commit --edit --verbose --message "${message}"
