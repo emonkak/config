@@ -26,7 +26,7 @@ index a884da2f..382e9f7c 100644
              }
              character_count += 1;
 diff --git a/alacritty/src/display/mod.rs b/alacritty/src/display/mod.rs
-index ff4d9734..c609aad2 100644
+index a651d4e0..f6700b12 100644
 --- a/alacritty/src/display/mod.rs
 +++ b/alacritty/src/display/mod.rs
 @@ -24,13 +24,13 @@ use winit::raw_window_handle::RawWindowHandle;
@@ -44,7 +44,7 @@ index ff4d9734..c609aad2 100644
  use alacritty_terminal::term::{
      self, LineDamageBounds, MIN_COLUMNS, MIN_SCREEN_LINES, Term, TermDamage, TermMode,
  };
-@@ -1524,9 +1524,9 @@ impl Preedit {
+@@ -1527,9 +1527,9 @@ impl Preedit {
          let cursor_end_offset = if let Some(byte_offset) = cursor_byte_offset {
              // Convert byte offset into char offset.
              let start_to_end_offset =
@@ -57,7 +57,7 @@ index ff4d9734..c609aad2 100644
              Some((start_to_end_offset, end_to_end_offset))
          } else {
 diff --git a/alacritty/src/main.rs b/alacritty/src/main.rs
-index 54de44bc..7a61e3b0 100644
+index a21ee862..bf6a6a24 100644
 --- a/alacritty/src/main.rs
 +++ b/alacritty/src/main.rs
 @@ -16,6 +16,7 @@ use std::error::Error;
@@ -68,7 +68,7 @@ index 54de44bc..7a61e3b0 100644
  use std::{env, fs};
  
  use log::info;
-@@ -172,6 +173,12 @@ fn alacritty(mut options: Options) -> Result<(), Box<dyn Error>> {
+@@ -174,6 +175,12 @@ fn alacritty(mut options: Options) -> Result<(), Box<dyn Error>> {
          unsafe { env::set_var(key, value) };
      }
  

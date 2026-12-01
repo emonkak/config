@@ -1,13 +1,13 @@
 diff --git a/configure.ac b/configure.ac
-index fa474825..85479e4e 100644
+index 56cef084..1cc35858 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -394,7 +394,7 @@ AC_ARG_ENABLE(
- 	utf8proc,
- 	AS_HELP_STRING(--enable-utf8proc, use utf8proc if it is installed)
+@@ -436,7 +436,7 @@ AC_ARG_ENABLE(
  )
+ try_utf8proc=no
+ require_utf8proc=no
 -if test "x$enable_utf8proc" = xyes; then
 +if false; then
- 	PKG_CHECK_MODULES(
- 		LIBUTF8PROC,
- 		libutf8proc,
+ 	try_utf8proc=yes
+ elif test "x$enable_utf8proc" = x; then
+ 	case "$host_os" in

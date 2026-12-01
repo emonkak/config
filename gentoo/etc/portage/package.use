@@ -29,7 +29,7 @@ media-gfx/gimp exif jpeg pdf png python svg webp
 media-gfx/graphicsmagick png postscript truetype
 media-gfx/graphviz gtk
 media-gfx/imagemagick jpeg png webp
-media-libs/freetype cleartype_hinting harfbuzz png utils
+media-libs/freetype cleartype_hinting harfbuzz png svg utils
 media-libs/gd fontconfig jpeg png truetype
 media-libs/imlib2 gif jpeg png
 media-libs/libpng apng

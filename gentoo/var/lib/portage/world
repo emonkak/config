@@ -1,10 +1,10 @@
 app-admin/logrotate
 app-admin/sudo
 app-admin/syslog-ng
+app-arch/7zip
 app-arch/atool
 app-arch/cabextract
 app-arch/lha
-app-arch/p7zip
 app-arch/unrar
 app-arch/unzip
 app-arch/xar
@@ -46,6 +46,7 @@ app-portage/eix
 app-portage/flaggie
 app-portage/g-cpan
 app-portage/gentoolkit
+app-portage/pycargoebuild
 app-shells/fish
 app-shells/fzf
 app-shells/fzf-fish
@@ -56,6 +57,7 @@ app-text/xlsx2csv
 dev-db/mysql
 dev-debug/gdb
 dev-debug/strace
+dev-dotnet/gentoo-dotnet-maintainer-tools
 dev-java/openjdk-bin
 dev-lang/php
 dev-lang/ruby
@@ -71,10 +73,12 @@ dev-util/android-tools
 dev-util/ccache
 dev-util/ctags
 dev-util/git-delta
+dev-util/payload-dumper-go
 dev-util/tree-sitter-cli
 dev-vcs/git
 dev-vcs/tig
 gnome-extra/gucharmap
+gui-terms/alacritty
 mail-client/mailx
 mail-mta/msmtp
 media-fonts/corefonts
@@ -128,7 +132,6 @@ net-analyzer/nmap
 net-analyzer/speedtest-cli
 net-analyzer/tcpdump
 net-analyzer/traceroute
-net-dns/bind-tools
 net-firewall/nftables
 net-fs/samba
 net-misc/aria2
@@ -142,8 +145,8 @@ net-misc/tigervnc
 net-misc/wakeonlan
 net-misc/whois
 net-p2p/resilio-sync
+net-p2p/syncthing
 net-p2p/transmission
-net-proxy/mitmproxy
 sys-apps/bat
 sys-apps/cpuid
 sys-apps/dbus
@@ -175,6 +178,7 @@ sys-boot/os-prober
 sys-fs/archivemount
 sys-fs/dosfstools
 sys-fs/exfat-utils
+sys-fs/fswatch
 sys-fs/fuse-zip
 sys-fs/ntfs3g
 sys-fs/rar2fs
@@ -224,7 +228,6 @@ x11-misc/polybar
 x11-misc/xcape
 x11-misc/xclip
 x11-misc/xdotool
-x11-terms/alacritty
 x11-themes/adwaita-icon-theme
 x11-themes/adwaita-qt
 x11-themes/sound-theme-freedesktop
